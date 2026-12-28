@@ -1,0 +1,222 @@
+/* =========================================================
+   responsive.css — mobile-first breakpoints
+   ========================================================= */
+
+/* ---------- Tablet & below (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    text-align: center;
+    padding-block: 96px;
+  }
+
+  .hero-intro {
+    margin-inline: auto;
+  }
+
+  .hero-cta,
+  .hero-socials {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-photo-ring {
+    width: min(280px, 70vw);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-media img {
+    height: 380px;
+  }
+
+  .skills-grid,
+  .projects-grid,
+  .edu-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* ---------- Mobile navigation (<= 900px) ---------- */
+@media (max-width: 900px) {
+  .nav-links {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 6vw 26px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 30px 40px rgba(0, 0, 0, 0.3);
+    transform: translateY(-130%);
+    transition: transform 0.35s ease;
+    z-index: -1;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    display: block;
+    padding: 13px 14px;
+    font-size: 1rem;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-resume {
+    display: none;
+  }
+}
+
+/* ---------- Phones (<= 640px) ---------- */
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 64px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .float-card-1,
+  .float-card-2,
+  .float-card-3 {
+    display: none;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .info-cards,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrap {
+    height: 240px;
+  }
+
+  .timeline {
+    padding-left: 30px;
+  }
+
+  .timeline-dot {
+    left: -30px;
+    width: 14px;
+    height: 14px;
+    border-width: 3px;
+  }
+
+  .timeline-card {
+    padding: 22px;
+  }
+
+  .timeline-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard-shell {
+    padding: 18px;
+  }
+
+  .dashboard-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .range-picker {
+    justify-content: center;
+  }
+
+  .range-btn {
+    flex: 1;
+    padding: 8px 10px;
+  }
+
+  .range-label {
+    text-align: center;
+  }
+
+  .resume-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+  }
+
+  .contact-form {
+    padding: 24px 20px;
+  }
+
+  .modal-dialog {
+    max-height: 92vh;
+  }
+
+  .modal-body {
+    padding: 22px;
+  }
+
+  #backToTop {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ---------- Small phones (<= 380px) ---------- */
+@media (max-width: 380px) {
+  .logo-text {
+    display: none;
+  }
+}

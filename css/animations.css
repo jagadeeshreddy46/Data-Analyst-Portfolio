@@ -1,0 +1,251 @@
+/* =========================================================
+   animations.css
+   Keyframes, scroll reveals, GSAP helpers,
+   and reduced-motion support.
+   ========================================================= */
+
+
+/* =========================================================
+   1. KEYFRAMES
+   ========================================================= */
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.08);
+  }
+}
+
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(20vh) scale(0.6);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.5;
+  }
+
+  90% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateY(-110vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+
+@keyframes spinGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   2. SCROLL REVEAL
+   Default: all elements remain visible.
+   ========================================================= */
+
+.reveal,
+.reveal-up {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+
+/* Elements are hidden only after JS enables scroll reveals */
+body.reveal-enabled .reveal,
+body.reveal-enabled .reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+
+/* CSS fallback: reveal elements when they enter the viewport */
+body.reveal-enabled .reveal.visible,
+body.reveal-enabled .reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   3. HERO SECTION
+   Always visible immediately.
+   ========================================================= */
+
+.hero-content,
+.hero-visual {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* Prevent reveal classes from hiding hero elements */
+.hero-content .reveal,
+.hero-content .reveal-up,
+.hero-visual.reveal,
+.hero-visual.reveal-up {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+
+/* =========================================================
+   4. STAGGER ANIMATIONS
+   ========================================================= */
+
+.info-cards.visible > *,
+.skills-grid.visible > *,
+.projects-grid.visible > * {
+  animation: fadeSlideIn 0.6s ease both;
+}
+
+
+.info-cards.visible > *:nth-child(2),
+.skills-grid.visible > *:nth-child(2),
+.projects-grid.visible > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+
+.info-cards.visible > *:nth-child(3),
+.skills-grid.visible > *:nth-child(3),
+.projects-grid.visible > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+
+.info-cards.visible > *:nth-child(4),
+.skills-grid.visible > *:nth-child(4),
+.projects-grid.visible > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+
+/* =========================================================
+   5. HERO PARTICLES
+   ========================================================= */
+
+.hero-particles {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-particles .particle {
+  position: absolute;
+  bottom: -20px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: floatUp 18s linear infinite;
+}
+
+
+/* =========================================================
+   6. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-up,
+  body.reveal-enabled .reveal,
+  body.reveal-enabled .reveal-up {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .hero-particles {
+    display: none;
+  }
+}
+
+/* Hero typing animation */
+
+.hero-role {
+  min-height: 1.5em;
+}
+
+#typedRole {
+  display: inline;
+  color: var(--primary-color);
+}
+
+.typed-cursor {
+  display: inline-block;
+  animation: blink 0.8s infinite;
+}
+/* =========================================================
+   7. NO-GSAP FALLBACK
+   ========================================================= */
+
+body.no-gsap .reveal,
+body.no-gsap .reveal-up {
+  transition-delay: 0s;
+}

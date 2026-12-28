@@ -55,6 +55,8 @@ def rounded(draw, xy, r, fill=None, outline=None, width=1):
 def background(w, h, top=(11, 17, 32), bottom=(6, 10, 22)):
     img = Image.new("RGB", (w, h), top)
     px = img.load()
+    if px is None:
+        return img
     for y in range(h):
         t = y / h
         r = int(top[0] + (bottom[0] - top[0]) * t)
